@@ -27,3 +27,10 @@ CREATE TABLE comments (
     body       TEXT NOT NULL,
     created_at TIMESTAMP NOT NULL
 );
+CREATE TABLE notifications (
+    id         SERIAL PRIMARY KEY,
+    ticket_id  INTEGER NOT NULL REFERENCES tickets(id),
+    kind       TEXT NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT now(),
+    UNIQUE (ticket_id, kind)
+);

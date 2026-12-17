@@ -12,5 +12,11 @@ services:
     command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
     volumes:
       - pgdata:/var/lib/postgresql/data
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: amir_kamaletdinov_mq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
 volumes:
   pgdata:

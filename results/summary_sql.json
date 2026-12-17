@@ -1,0 +1,9 @@
+{
+  "mode": "sql",
+  "queries": 1,
+  "rows": 10,
+  "open_total": 30052,
+  "violated_total": 24943,
+  "violated_share": 0.83,
+  "p50_ms": 31.0
+}

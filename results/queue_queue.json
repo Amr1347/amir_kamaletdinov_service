@@ -1,0 +1,6 @@
+{
+  "mode": "queue",
+  "n": 10,
+  "response_p50_ms": 36.5,
+  "notification_p50_ms": 362.5
+}

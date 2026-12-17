@@ -1,0 +1,47 @@
+--- app/main.py (ДЗ-2)
++++ app/main.py (ДЗ-3)
+@@ -7,7 +7,10 @@
+ 
+ from app import rules
+ from app.auth import create_session, current_user, hash_password
++from app import notify
++from app.config import SUMMARY_MODE
+ from app.db import get_conn
++from app.summary import summary_loop, summary_sql
+ 
+ app = FastAPI(title="Сервис заявок (amir_kamaletdinov)")
+ STATIC = Path(__file__).parent / "static"
+@@ -99,10 +102,12 @@
+     with get_conn() as conn:
+         if not conn.execute("SELECT 1 FROM categories WHERE id=%s", (data.category_id,)).fetchone():
+             raise HTTPException(404, "category not found")
+-        return conn.execute(
++        row = conn.execute(
+             """INSERT INTO tickets (title, body, category_id, user_id, created_at)
+                VALUES (%s,%s,%s,%s,%s) RETURNING *""",
+             (data.title, data.body, data.category_id, user["id"], datetime.now())).fetchone()
++    notify.on_ticket_created(row["id"])  # после фиксации транзакции
++    return row
+ 
+ 
+ @app.post("/api/tickets/{ticket_id}/comments", status_code=201)
+@@ -136,18 +141,5 @@
+ @app.get("/api/summary")
+ def summary(user=Depends(current_user)):
+     now = datetime.now()
+-    result, total_open, total_violated = [], 0, 0
+     with get_conn() as conn:
+-        cats = conn.execute("SELECT * FROM categories ORDER BY id").fetchall()
+-        for cat in cats:
+-            tickets = conn.execute(
+-                "SELECT created_at, first_response_at FROM tickets WHERE category_id=%s AND status<>'closed'",
+-                (cat["id"],)).fetchall()
+-            violated = sum(1 for t in tickets
+-                           if rules.is_norm_violated(t["created_at"], t["first_response_at"], cat["norm_minutes"], now))
+-            result.append({"category": cat["name"], "open": len(tickets), "violated": violated,
+-                           "violated_share": round(violated / len(tickets), 3) if tickets else 0})
+-            total_open += len(tickets)
+-            total_violated += violated
+-    return {"by_category": result, "open_total": total_open, "violated_total": total_violated,
+-            "violated_share": round(total_violated / total_open, 3) if total_open else 0}
++        return summary_loop(conn, now) if SUMMARY_MODE == "loop" else summary_sql(conn, now)

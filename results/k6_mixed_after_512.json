@@ -1,0 +1,28 @@
+{
+  "scenario": "mixed",
+  "op": "mixed",
+  "rate_target": 512,
+  "duration": "30s",
+  "iterations": 14532,
+  "rate_actual": 472.7531371019167,
+  "dropped": 829,
+  "p50": 36.649699999999996,
+  "p95": 1472.23642,
+  "max": 2332.6021,
+  "failed_rate": 0.7919763281034957,
+  "vus_max": 300,
+  "errors_by_status": {
+    "0": 7320,
+    "500": 4189
+  },
+  "errors_by_op": {
+    "list": 3107,
+    "filter": 1790,
+    "card": 2908,
+    "create": 882,
+    "comment": 1430,
+    "status": 676,
+    "summary": 244,
+    "categories": 472
+  }
+}
