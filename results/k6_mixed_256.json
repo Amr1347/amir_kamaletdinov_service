@@ -1,0 +1,16 @@
+{
+  "scenario": "mixed",
+  "op": "mixed",
+  "rate_target": 256,
+  "duration": "30s",
+  "iterations": 7654,
+  "rate_actual": 254.7500406679783,
+  "dropped": 27,
+  "p50": 30.7902,
+  "p95": 100.54036999999984,
+  "max": 435.5941,
+  "failed_rate": 0,
+  "vus_max": 47,
+  "errors_by_status": {},
+  "errors_by_op": {}
+}

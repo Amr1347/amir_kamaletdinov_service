@@ -1,0 +1,16 @@
+{
+  "scenario": "heavy",
+  "op": "summary",
+  "rate_target": 8,
+  "duration": "30s",
+  "iterations": 240,
+  "rate_actual": 7.9927794562522125,
+  "dropped": 0,
+  "p50": 72.8703,
+  "p95": 80.71294999999999,
+  "max": 94.9285,
+  "failed_rate": 0,
+  "vus_max": 20,
+  "errors_by_status": {},
+  "errors_by_op": {}
+}
