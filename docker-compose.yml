@@ -1,0 +1,16 @@
+name: amir_kamaletdinov
+services:
+  db:
+    image: postgres:16
+    container_name: amir_kamaletdinov_db
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: changeme
+      POSTGRES_DB: amir_kamaletdinov
+    ports:
+      - "5433:5432"
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
